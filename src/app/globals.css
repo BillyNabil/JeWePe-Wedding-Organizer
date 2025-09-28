@@ -10,11 +10,12 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-poppins: var(--font-poppins);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #ffffff;
     --foreground: #ededed;
   }
 }
@@ -22,5 +23,57 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hanya style yang benar-benar diperlukan dan tidak bertentangan dengan Tailwind */
+
+/* Placeholder styles untuk mockup - tetap diperlukan */
+.img-placeholder {
+  background-color: #f0f0f0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-placeholder::after {
+  content: "📷";
+  font-size: 2rem;
+  opacity: 0.5;
+}
+
+/* Text placeholder dengan animasi */
+.text-placeholder {
+  height: 1em;
+  background-color: #cccccc;
+  border-radius: 4px;
+  margin-bottom: 0.5em;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.text-placeholder.short {
+  width: 70%;
+}
+
+.text-placeholder.medium {
+  width: 85%;
+}
+
+.text-placeholder.long {
+  width: 100%;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.6; }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
